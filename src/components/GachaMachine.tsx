@@ -54,11 +54,10 @@ export const GachaMachine = () => {
         className="w-full aspect-[4/5] relative rounded-[3rem] overflow-hidden shadow-2xl border border-primary/20 group"
       >
         <Image 
-          src="https://picsum.photos/seed/rosealexander/800/1000" 
-          alt="Rose Garden Banner" 
+          src="https://media.discordapp.net/attachments/1449835803659341848/1480268378466943006/IMG_20260308_220257_158.jpg?ex=69af0edb&is=69adbd5b&hm=afed724a1c822761e4fb497c7e7de7ca1813379b2f2af64277c6a7cf4d0df525&=&format=webp&width=544&height=544" 
+          alt="Aynana Rose Banner" 
           fill 
           className="object-cover transition-transform duration-1000 group-hover:scale-105"
-          data-ai-hint="dark red rose"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
         <div className="absolute bottom-10 left-8 right-8">
