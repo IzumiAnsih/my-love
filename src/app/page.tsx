@@ -29,7 +29,7 @@ export default function Home() {
             </Avatar>
           </div>
           <div className="flex flex-col">
-            <span className="text-xl font-headline tracking-tight text-white font-bold leading-none">Aynana Rose</span>
+            <span className="text-xl font-headline tracking-tight text-white font-bold leading-none">Ayana My baby boy</span>
             <span className="text-[9px] text-primary/60 tracking-[0.2em] uppercase mt-1 font-bold">@LittleDevilAlexander</span>
           </div>
         </div>
