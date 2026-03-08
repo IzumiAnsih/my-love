@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 0 100% 2%;
+    --background: 350 100% 5%;
     --foreground: 0 0% 98%;
-    --card: 0 80% 5%;
+    --card: 350 80% 8%;
     --card-foreground: 0 0% 98%;
-    --popover: 0 80% 3%;
+    --popover: 350 80% 5%;
     --popover-foreground: 0 0% 98%;
-    --primary: 0 100% 50%;
+    --primary: 350 100% 40%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 40% 12%;
+    --secondary: 350 40% 15%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 0 40% 12%;
+    --muted: 350 40% 15%;
     --muted-foreground: 0 0% 70%;
-    --accent: 260 100% 60%;
+    --accent: 330 100% 60%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 60% 15%;
-    --input: 0 60% 15%;
-    --ring: 0 100% 50%;
+    --border: 350 60% 20%;
+    --input: 350 60% 20%;
+    --ring: 350 100% 40%;
     --radius: 2rem;
   }
 }
@@ -34,83 +34,65 @@
   body {
     @apply bg-background text-foreground font-body overflow-x-hidden;
     background-image: 
-      radial-gradient(circle at 50% 0%, hsl(0 100% 10% / 0.4) 0%, transparent 70%),
-      radial-gradient(circle at 0% 100%, hsl(0 100% 5% / 0.3) 0%, transparent 70%);
+      radial-gradient(circle at 50% 0%, hsl(350 100% 15% / 0.6) 0%, transparent 70%),
+      radial-gradient(circle at 0% 100%, hsl(350 100% 10% / 0.4) 0%, transparent 70%);
   }
 }
 
-.portal-gradient-rare {
-  background: radial-gradient(circle, hsl(220 100% 50% / 0.8) 0%, transparent 70%);
+.rose-bloom-gradient {
+  background: radial-gradient(circle, hsl(350 100% 50% / 0.8) 0%, transparent 70%);
 }
 
-.portal-gradient-legendary {
-  background: radial-gradient(circle, hsl(0 100% 50% / 1) 0%, transparent 70%);
+.legendary-card {
+  box-shadow: 0 0 30px 5px rgba(255, 0, 127, 0.7);
+  border: 2px solid #ffd700;
+  background: linear-gradient(135deg, #4b0000 0%, #ff007f 100%);
+  animation: rose-shimmer 3s infinite;
+}
+
+@keyframes rose-shimmer {
+  0% { filter: brightness(100%); }
+  50% { filter: brightness(130%); }
+  100% { filter: brightness(100%); }
+}
+
+.petal {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10;
+  animation: petal-fall var(--duration) linear infinite;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) translateX(100px) rotate(360deg);
+    opacity: 0;
+  }
 }
 
 .glass-card {
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 0, 0, 0.2);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+  background: rgba(40, 0, 10, 0.7);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 0, 127, 0.2);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
 }
 
-.shiny-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(255, 0, 0, 0.1) 35%,
-    rgba(255, 255, 255, 0.2) 45%,
-    rgba(255, 0, 0, 0.1) 55%,
-    transparent 70%
-  );
-  background-size: 200% 100%;
-  animation: shine 4s infinite linear;
-  pointer-events: none;
-  z-index: 5;
+.summon-button-rose {
+  box-shadow: 0 0 30px hsl(var(--primary) / 0.4);
+  animation: rose-pulse 2s infinite;
 }
 
-@keyframes shine {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
-.star-sparkle {
-  position: absolute;
-  pointer-events: none;
-  background: #ff0000;
-  border-radius: 50%;
-  box-shadow: 0 0 10px #ff0000;
-  animation: sparkle-anim var(--duration) linear infinite;
-}
-
-.heart-sparkle {
-  position: absolute;
-  pointer-events: none;
-  color: #ffffff;
-  opacity: 0.6;
-  animation: heart-float var(--duration) ease-in-out infinite;
-}
-
-@keyframes sparkle-anim {
-  0% { transform: scale(0) rotate(0deg); opacity: 0; }
-  50% { opacity: 1; }
-  100% { transform: scale(1) rotate(180deg); opacity: 0; }
-}
-
-@keyframes heart-float {
-  0% { transform: translateY(0) scale(0.5); opacity: 0; }
-  50% { opacity: 0.8; transform: translateY(-20px) scale(1); }
-  100% { transform: translateY(-40px) scale(0.5); opacity: 0; }
-}
-
-.summon-button-glow {
-  box-shadow: 0 0 30px hsl(var(--primary) / 0.3);
-  animation: pulse-glow 2s infinite;
-}
-
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.2); }
-  50% { box-shadow: 0 0 40px hsl(var(--primary) / 0.5); }
+@keyframes rose-pulse {
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.3); transform: scale(1); }
+  50% { box-shadow: 0 0 45px hsl(var(--primary) / 0.6); transform: scale(1.02); }
 }

@@ -2,7 +2,7 @@
 
 import React, { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles as SparklesIcon, Heart, Star } from 'lucide-react';
+import { Flower2, Heart, Sparkles as SparklesIcon } from 'lucide-react';
 import { CHARACTERS, Character } from '@/app/lib/characters';
 import { Button } from '@/components/ui/button';
 import { ResultModal } from './ResultModal';
@@ -22,11 +22,9 @@ export const GachaMachine = () => {
     const nextPullCount = pullCount + 1;
     setPullCount(nextPullCount);
 
-    // Determine rarity first
     let selectedRarity: 3 | 4 | 5 = 3;
     const roll = Math.random() * 100;
 
-    // Pity System: 10th pull always 5-star
     if (nextPullCount % 10 === 0) {
       selectedRarity = 5;
     } else if (roll < 10) {
@@ -37,7 +35,6 @@ export const GachaMachine = () => {
     
     setSummonRarity(selectedRarity);
 
-    // Simulation delay for shattering effect
     setTimeout(() => {
       const pool = CHARACTERS.filter(c => c.rarity === selectedRarity);
       const chosen = pool[Math.floor(Math.random() * pool.length)];
@@ -45,50 +42,50 @@ export const GachaMachine = () => {
       setResult(chosen);
       setIsSummoning(false);
       setShowResult(true);
-    }, 2500);
+    }, 2800);
   }, [pullCount, isSummoning]);
 
   return (
     <div className="flex flex-col items-center h-full justify-between py-4">
       {/* Banner Area */}
       <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="w-full aspect-[4/5] relative rounded-[2.5rem] overflow-hidden shadow-2xl border border-white/5 group"
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="w-full aspect-[4/5] relative rounded-[3rem] overflow-hidden shadow-2xl border border-primary/20 group"
       >
         <Image 
-          src="https://picsum.photos/seed/littledevilalexander/800/1000" 
-          alt="Alexander's World Banner" 
+          src="https://picsum.photos/seed/rosealexander/800/1000" 
+          alt="Rose Garden Banner" 
           fill 
-          className="object-cover transition-transform duration-1000 group-hover:scale-110 grayscale-[0.2] contrast-125"
-          data-ai-hint="dark anime devil"
+          className="object-cover transition-transform duration-1000 group-hover:scale-105"
+          data-ai-hint="dark red rose"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-        <div className="absolute bottom-8 left-8 right-8">
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+        <div className="absolute bottom-10 left-8 right-8">
           <div className="flex items-center gap-2 mb-3">
-            <span className="px-3 py-1 bg-primary text-white text-[10px] font-bold rounded-full tracking-widest uppercase shadow-lg shadow-primary/20">
-              LITTLE DEVIL
+            <span className="px-4 py-1 bg-primary text-white text-[9px] font-black rounded-full tracking-[0.3em] uppercase shadow-lg shadow-primary/40">
+              ROSE BLOOM
             </span>
-            <span className="text-white/40 text-[10px] font-bold tracking-widest uppercase">EXCLUSIVE</span>
+            <span className="text-white/60 text-[9px] font-bold tracking-widest uppercase">LIMITED EDITION</span>
           </div>
-          <h2 className="text-4xl font-headline text-white drop-shadow-2xl">Aynana's Destiny</h2>
-          <p className="text-white/40 text-xs font-body italic mt-2">Manifesting the eternal pull...</p>
+          <h2 className="text-4xl font-headline text-white drop-shadow-2xl font-black">Aynana's Petals</h2>
+          <p className="text-primary/60 text-[10px] font-body italic mt-2 font-medium">Picking the eternal flower...</p>
         </div>
       </motion.div>
 
       {/* Pity Tracker */}
-      <div className="w-full px-4 mt-8">
-        <div className="flex justify-between items-end mb-2">
-          <span className="text-[10px] text-primary font-bold uppercase tracking-[0.2em]">Pity Progress</span>
-          <span className="text-[10px] text-white/20 uppercase tracking-widest">{10 - (pullCount % 10 === 0 && pullCount > 0 ? 10 : pullCount % 10)} pulls until 5★</span>
+      <div className="w-full px-6 mt-10">
+        <div className="flex justify-between items-end mb-3">
+          <span className="text-[9px] text-primary font-black uppercase tracking-[0.3em]">Destiny Progress</span>
+          <span className="text-[9px] text-white/30 uppercase tracking-[0.2em] font-bold">{10 - (pullCount % 10 === 0 && pullCount > 0 ? 10 : pullCount % 10)} petals until Gold Rose</span>
         </div>
-        <div className="flex gap-1.5">
+        <div className="flex gap-2">
           {Array.from({ length: 10 }).map((_, i) => (
             <div 
               key={i} 
-              className={`h-1 flex-1 rounded-full transition-all duration-700 ${
+              className={`h-1.5 flex-1 rounded-full transition-all duration-700 ${
                 i < (pullCount % 10 === 0 && pullCount > 0 ? 10 : pullCount % 10) 
-                ? 'bg-primary shadow-[0_0_12px_rgba(255,0,0,0.6)]' 
+                ? 'bg-primary shadow-[0_0_15px_rgba(255,0,0,0.8)]' 
                 : 'bg-white/5'
               }`} 
             />
@@ -97,30 +94,27 @@ export const GachaMachine = () => {
       </div>
 
       {/* Action Button */}
-      <div className="w-full mt-auto pt-8 pb-6 px-4">
-        <motion.div
-          whileTap={{ scale: 0.95 }}
-          className="relative"
-        >
+      <div className="w-full mt-auto pt-10 pb-8 px-6">
+        <motion.div whileTap={{ scale: 0.94 }} className="relative">
           <Button
             size="lg"
             disabled={isSummoning}
             onClick={summon}
-            className={`w-full h-20 rounded-3xl text-xl font-headline transition-all duration-500 relative overflow-hidden group summon-button-glow ${
-              isSummoning ? 'bg-black border-primary/20' : 'bg-primary hover:bg-primary/90'
+            className={`w-full h-22 rounded-[2.5rem] text-xl font-headline transition-all duration-700 relative overflow-hidden group summon-button-rose border-2 ${
+              isSummoning ? 'bg-black border-primary/40' : 'bg-primary hover:bg-primary/90 border-transparent'
             }`}
           >
             <AnimatePresence mode="wait">
               {isSummoning ? (
                 <motion.div 
                   key="loading"
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 1.2 }}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
                   className="flex items-center gap-3"
                 >
-                  <SparklesIcon className="w-6 h-6 text-white animate-pulse" />
-                  <span className="text-white font-bold tracking-[0.3em]">REVEALING...</span>
+                  <SparklesIcon className="w-5 h-5 text-white animate-spin" />
+                  <span className="text-white font-black tracking-[0.4em]">BLOOMING...</span>
                 </motion.div>
               ) : (
                 <motion.div 
@@ -129,18 +123,18 @@ export const GachaMachine = () => {
                   animate={{ opacity: 1 }}
                   className="flex items-center gap-4"
                 >
-                  <Heart className="fill-white text-white w-5 h-5" />
-                  <span className="text-white font-extrabold tracking-[0.2em]">SUMMON MY DESTINY</span>
-                  <Heart className="fill-white text-white w-5 h-5" />
+                  <Flower2 className="text-white w-6 h-6 animate-pulse" />
+                  <span className="text-white font-black tracking-[0.3em]">PICK A ROSE</span>
+                  <Flower2 className="text-white w-6 h-6 animate-pulse" />
                 </motion.div>
               )}
             </AnimatePresence>
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
           </Button>
         </motion.div>
       </div>
 
-      {/* Shattering Portal Animation */}
+      {/* Rose Bloom Animation */}
       <AnimatePresence>
         {isSummoning && (
           <motion.div
@@ -150,61 +144,59 @@ export const GachaMachine = () => {
             className="fixed inset-0 z-[200] flex items-center justify-center bg-black overflow-hidden"
           >
             <motion.div 
-              className={`absolute inset-0 transition-colors duration-1000 ${
-                summonRarity === 5 ? 'portal-gradient-legendary' : 'portal-gradient-rare'
-              }`}
-              initial={{ scale: 0, rotate: 0 }}
-              animate={{ 
-                scale: [0, 3, 2], 
-                rotate: [0, 90, 180],
-                filter: ["blur(0px)", "blur(10px)", "blur(0px)"]
-              }}
-              transition={{ duration: 2.5, ease: "circInOut" }}
+              className={`absolute w-[150vmax] h-[150vmax] rounded-full ${
+                summonRarity === 5 ? 'bg-amber-400' : 'bg-primary'
+              } blur-[100px] opacity-30`}
+              initial={{ scale: 0 }}
+              animate={{ scale: [0, 1.5, 1] }}
+              transition={{ duration: 2.5, ease: "circOut" }}
             />
             
-            {/* Shatter shards effect */}
-            {Array.from({ length: 12 }).map((_, i) => (
-              <motion.div
-                key={i}
-                className="absolute w-32 h-32 bg-white/10 backdrop-blur-md"
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ 
-                  opacity: [0, 0.4, 0],
-                  scale: [0, 2, 0],
-                  x: [0, (i % 2 === 0 ? 300 : -300) * Math.random()],
-                  y: [0, (i % 3 === 0 ? 300 : -300) * Math.random()],
-                  rotate: [0, 360]
-                }}
-                transition={{ duration: 2, delay: 0.5 + (i * 0.1) }}
-                style={{ clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)' }}
-              />
-            ))}
-
             <motion.div 
-              className="relative z-10 flex flex-col items-center gap-8"
+              className="relative z-10 flex flex-col items-center gap-10"
               initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.3 }}
+              transition={{ delay: 0.2 }}
             >
-              <motion.div
-                animate={{ 
-                  scale: [1, 1.2, 1],
-                  rotate: [0, 360],
-                  boxShadow: summonRarity === 5 ? ["0 0 40px #ff0000", "0 0 100px #ff0000", "0 0 40px #ff0000"] : ["0 0 40px #0066ff", "0 0 80px #0066ff", "0 0 40px #0066ff"]
-                }}
-                transition={{ repeat: Infinity, duration: 1.5 }}
-                className={`w-40 h-40 rounded-full border-4 flex items-center justify-center ${
-                  summonRarity === 5 ? 'border-primary' : 'border-blue-500'
-                }`}
-              >
-                <Heart className={`w-20 h-20 fill-current ${summonRarity === 5 ? 'text-primary' : 'text-blue-500'}`} />
-              </motion.div>
+              <div className="relative">
+                <motion.div
+                  animate={{ 
+                    scale: [1, 1.3, 1],
+                    rotate: [0, 45, -45, 0],
+                  }}
+                  transition={{ repeat: Infinity, duration: 2 }}
+                  className={`w-48 h-48 rounded-full border-4 flex items-center justify-center ${
+                    summonRarity === 5 ? 'border-amber-400 shadow-[0_0_80px_#fbbf24]' : 'border-primary shadow-[0_0_80px_#dc2626]'
+                  }`}
+                >
+                  <Flower2 className={`w-24 h-24 ${summonRarity === 5 ? 'text-amber-400' : 'text-primary'}`} />
+                </motion.div>
+                
+                {/* Petals popping out */}
+                {Array.from({ length: 8 }).map((_, i) => (
+                  <motion.div
+                    key={i}
+                    className={`absolute inset-0 flex items-center justify-center ${summonRarity === 5 ? 'text-amber-300' : 'text-primary/60'}`}
+                    initial={{ scale: 0, x: 0, y: 0 }}
+                    animate={{ 
+                      scale: [0, 1, 0],
+                      x: Math.cos(i * 45 * Math.PI / 180) * 200,
+                      y: Math.sin(i * 45 * Math.PI / 180) * 200,
+                      rotate: 360
+                    }}
+                    transition={{ duration: 1.5, delay: 0.5 + (i * 0.1), repeat: Infinity }}
+                  >
+                    <Heart size={32} fill="currentColor" />
+                  </motion.div>
+                ))}
+              </div>
+              
               <motion.p 
-                animate={{ opacity: [0.5, 1, 0.5], letterSpacing: ["0.3em", "0.6em", "0.3em"] }}
+                animate={{ opacity: [0.3, 1, 0.3], scale: [0.95, 1.05, 0.95] }}
                 transition={{ repeat: Infinity, duration: 2 }}
-                className="text-white font-headline text-2xl uppercase font-bold"
+                className="text-white font-headline text-3xl uppercase font-black tracking-[0.5em]"
               >
-                The Shattering
+                {summonRarity === 5 ? 'Legendary Bloom' : 'Rare Bloom'}
               </motion.p>
             </motion.div>
           </motion.div>

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Sparkles, Heart, Mic2, Share2, Volume2 } from 'lucide-react';
+import { X, Sparkles, Heart, Mic2, Share2, Volume2, Flower2 } from 'lucide-react';
 import { Character } from '@/app/lib/characters';
 import Image from 'next/image';
 import { Button } from './ui/button';
@@ -21,22 +21,10 @@ export const ResultModal = ({ isOpen, onClose, character }: ResultModalProps) =>
   useEffect(() => {
     if (isOpen) {
       setIsChiming(true);
-      const timer = setTimeout(() => setIsChiming(false), 2000);
+      const timer = setTimeout(() => setIsChiming(false), 2500);
       return () => clearTimeout(timer);
     }
   }, [isOpen]);
-
-  const getRarityGlow = () => {
-    if (isLegendary) return 'shadow-[0_0_100px_rgba(255,0,0,0.4)]';
-    if (isRare) return 'shadow-[0_0_80px_rgba(0,102,255,0.2)]';
-    return 'shadow-[0_0_60px_rgba(255,255,255,0.1)]';
-  };
-
-  const getRarityGradient = () => {
-    if (isLegendary) return 'from-primary/30 via-primary/5 to-transparent';
-    if (isRare) return 'from-blue-500/30 via-blue-500/5 to-transparent';
-    return 'from-white/10 via-white/5 to-transparent';
-  };
 
   return (
     <AnimatePresence>
@@ -47,127 +35,122 @@ export const ResultModal = ({ isOpen, onClose, character }: ResultModalProps) =>
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/95 backdrop-blur-2xl"
+            className="absolute inset-0 bg-black/95 backdrop-blur-3xl"
           />
           
           <motion.div
-            initial={{ scale: 0.8, opacity: 0, rotate: -5 }}
-            animate={{ scale: 1, opacity: 1, rotate: 0 }}
-            exit={{ scale: 0.8, opacity: 0, rotate: 5 }}
+            initial={{ scale: 0.9, opacity: 0, y: 50 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            exit={{ scale: 0.9, opacity: 0, y: 50 }}
             className="relative w-full h-full max-w-lg flex flex-col p-4 items-center justify-center"
           >
             {/* Card Content */}
-            <div className={`glass-card relative w-full aspect-[9/16] rounded-[3rem] overflow-hidden flex flex-col ${getRarityGlow()} border-t border-white/10 group`}>
-              {(isLegendary || isRare) && <div className="shiny-overlay" />}
+            <div className={`glass-card relative w-full aspect-[9/16] rounded-[3.5rem] overflow-hidden flex flex-col border-t border-white/10 ${isLegendary ? 'legendary-card' : ''}`}>
               
-              {/* Background Glow */}
-              <div className={`absolute inset-0 bg-gradient-to-b ${getRarityGradient()}`} />
-              
-              {/* Hero Image */}
+              {/* Hero Image Section */}
               <div className="relative flex-1 overflow-hidden">
                 <motion.div
-                  initial={{ scale: 1.2, opacity: 0 }}
+                  initial={{ scale: 1.3, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 1, ease: "circOut" }}
+                  transition={{ duration: 1.2, ease: "circOut" }}
                   className="h-full w-full"
                 >
                   <Image
                     src={character.imageUrl}
                     alt={character.name}
                     fill
-                    className="object-cover object-top filter contrast-125 saturate-150"
+                    className="object-cover object-top filter contrast-110 saturate-125"
                     priority
-                    data-ai-hint="anime devil girl"
                   />
                 </motion.div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
                 
-                {/* Voice Icon Reveal */}
+                {/* Voice Artist Tag */}
                 <motion.div 
-                  initial={{ x: 100, opacity: 0 }}
+                  initial={{ x: -100, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
-                  transition={{ delay: 0.5 }}
-                  className="absolute top-8 left-8 z-30 flex items-center gap-2 bg-black/40 backdrop-blur-xl px-4 py-2 rounded-full border border-white/10"
+                  transition={{ delay: 0.6 }}
+                  className="absolute top-10 left-10 z-30 flex items-center gap-2 bg-primary/20 backdrop-blur-2xl px-5 py-2.5 rounded-full border border-primary/30 shadow-lg"
                 >
-                  <Mic2 className={`w-4 h-4 ${isChiming ? 'animate-bounce' : ''} text-primary`} />
-                  <span className="text-[10px] text-white/80 font-bold tracking-widest uppercase">VOICE TALENT</span>
+                  <Mic2 className={`w-4 h-4 ${isChiming ? 'animate-bounce' : ''} text-white`} />
+                  <span className="text-[10px] text-white font-black tracking-[0.3em] uppercase">ROSE VOICE</span>
                 </motion.div>
 
                 {/* Close Button */}
                 <button
                   onClick={onClose}
-                  className="absolute top-8 right-8 z-30 w-12 h-12 rounded-full bg-black/40 backdrop-blur-xl border border-white/10 flex items-center justify-center text-white/70 hover:text-white transition-colors"
+                  className="absolute top-10 right-10 z-30 w-12 h-12 rounded-full bg-black/40 backdrop-blur-2xl border border-white/10 flex items-center justify-center text-white/70 hover:text-white transition-colors"
                 >
                   <X className="w-6 h-6" />
                 </button>
               </div>
 
-              {/* Character Details */}
-              <div className="relative p-8 pb-12 space-y-6 flex flex-col bg-black/60 backdrop-blur-md">
+              {/* Character Details Section */}
+              <div className="relative p-10 pb-14 space-y-8 flex flex-col bg-black/40 backdrop-blur-2xl">
                 <motion.div
                   initial={{ y: 20, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.4 }}
+                  transition={{ delay: 0.5 }}
                   className="text-center"
                 >
-                  <div className="flex justify-center gap-2 mb-4">
+                  <div className="flex justify-center gap-3 mb-6">
                     {Array.from({ length: character.rarity }).map((_, i) => (
                       <motion.div
                         key={i}
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        transition={{ delay: 0.6 + i * 0.1, type: "spring" }}
+                        initial={{ scale: 0, rotate: -45 }}
+                        animate={{ scale: 1, rotate: 0 }}
+                        transition={{ delay: 0.8 + i * 0.1, type: "spring" }}
                       >
-                        <Heart className={`w-6 h-6 fill-current ${
-                          isLegendary ? 'text-primary' : isRare ? 'text-blue-500' : 'text-white/40'
+                        <Flower2 className={`w-7 h-7 fill-current ${
+                          isLegendary ? 'text-amber-400' : isRare ? 'text-primary' : 'text-white/40'
                         }`} />
                       </motion.div>
                     ))}
                   </div>
-                  <h2 className="text-3xl font-headline text-white leading-tight tracking-wide uppercase font-black">
+                  <h2 className={`text-3xl font-headline leading-tight tracking-wide uppercase font-black ${isLegendary ? 'text-amber-100' : 'text-white'}`}>
                     {character.name}
                   </h2>
-                  <p className="mt-2 text-primary font-body text-[10px] tracking-[0.4em] uppercase font-bold">
-                    {character.theme} SOUL
+                  <p className="mt-3 text-primary font-body text-[10px] tracking-[0.5em] uppercase font-black opacity-80">
+                    {character.theme} BLOOM
                   </p>
                 </motion.div>
 
-                {/* Message Box */}
+                {/* Romantic Message Box */}
                 <motion.div
                   initial={{ y: 20, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.8 }}
-                  className="bg-white/5 border border-white/10 rounded-[2.5rem] p-8 relative overflow-hidden group/box"
+                  transition={{ delay: 1 }}
+                  className="bg-primary/10 border border-primary/20 rounded-[2.5rem] p-10 relative overflow-hidden shadow-inner"
                 >
-                  <div className="absolute top-0 left-0 p-3 opacity-20">
-                    <Sparkles className="w-6 h-6 text-white" />
+                  <div className="absolute top-0 left-0 p-4 opacity-30">
+                    <Sparkles className="w-6 h-6 text-primary" />
                   </div>
-                  <p className="text-sm font-body italic text-white/90 leading-relaxed text-center font-medium">
+                  <p className="text-sm font-body italic text-white/95 leading-relaxed text-center font-semibold">
                     "{character.voiceLine}"
                   </p>
-                  <div className="absolute bottom-0 right-0 p-3 opacity-20">
-                    <Volume2 className={`w-6 h-6 ${isChiming ? 'text-primary' : 'text-white'}`} />
+                  <div className="absolute bottom-0 right-0 p-4 opacity-30">
+                    <Volume2 className={`w-6 h-6 ${isChiming ? 'text-primary animate-pulse' : 'text-white/40'}`} />
                   </div>
                 </motion.div>
               </div>
             </div>
 
-            {/* Bottom Actions */}
+            {/* Post-Reveal Actions */}
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.2 }}
-              className="mt-8 flex gap-4 w-full px-4"
+              transition={{ delay: 1.5 }}
+              className="mt-10 flex gap-5 w-full px-6"
             >
               <Button 
                 variant="outline"
-                className="flex-1 rounded-3xl border-white/10 bg-white/5 text-white hover:bg-white/10 h-16"
+                className="flex-1 rounded-[2rem] border-primary/20 bg-primary/5 text-primary hover:bg-primary/10 h-18 font-black tracking-widest text-xs"
               >
-                <Share2 size={20} className="mr-2" /> SHARE
+                <Share2 size={18} className="mr-2" /> SHARE ROSE
               </Button>
               <Button 
                 onClick={onClose}
-                className="flex-[2] rounded-3xl bg-primary text-white hover:bg-primary/90 font-extrabold h-16 tracking-widest text-lg shadow-xl shadow-primary/20"
+                className="flex-[2] rounded-[2rem] bg-primary text-white hover:bg-primary/90 font-black h-18 tracking-[0.3em] text-lg shadow-2xl shadow-primary/30"
               >
                 COLLECT
               </Button>
