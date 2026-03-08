@@ -3,7 +3,7 @@
 import React, { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Flower2, Heart, Sparkles as SparklesIcon } from 'lucide-react';
-import { CHARACTERS, Character } from '@/app/lib/characters';
+import { CHARACTERS, Character, VOICE_LINES } from '@/app/lib/characters';
 import { Button } from '@/components/ui/button';
 import { ResultModal } from './ResultModal';
 import Image from 'next/image';
@@ -25,6 +25,7 @@ export const GachaMachine = () => {
     let selectedRarity: 3 | 4 | 5 = 3;
     const roll = Math.random() * 100;
 
+    // Pity system: 10th pull is guaranteed 5-star
     if (nextPullCount % 10 === 0) {
       selectedRarity = 5;
     } else if (roll < 10) {
@@ -37,9 +38,20 @@ export const GachaMachine = () => {
 
     setTimeout(() => {
       const pool = CHARACTERS.filter(c => c.rarity === selectedRarity);
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      // If rarity pool is empty, fallback to any character
+      const character = pool.length > 0 
+        ? pool[Math.floor(Math.random() * pool.length)]
+        : CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];
       
-      setResult(chosen);
+      // Randomly pick a message from the provided rarity pool
+      const lines = VOICE_LINES[selectedRarity as keyof typeof VOICE_LINES];
+      const randomLine = lines[Math.floor(Math.random() * lines.length)];
+      
+      setResult({ 
+        ...character, 
+        voiceLine: randomLine,
+        rarity: selectedRarity // Ensure rarity matches the roll
+      });
       setIsSummoning(false);
       setShowResult(true);
     }, 2800);
@@ -55,7 +67,7 @@ export const GachaMachine = () => {
       >
         <Image 
           src="https://media.discordapp.net/attachments/1449835803659341848/1480268378466943006/IMG_20260308_220257_158.jpg?ex=69af0edb&is=69adbd5b&hm=afed724a1c822761e4fb497c7e7de7ca1813379b2f2af64277c6a7cf4d0df525&=&format=webp&width=544&height=544" 
-          alt="Aynana Rose Banner" 
+          alt="Ayana Banner" 
           fill 
           className="object-cover transition-transform duration-1000 group-hover:scale-105"
         />
@@ -76,7 +88,9 @@ export const GachaMachine = () => {
       <div className="w-full px-6 mt-10">
         <div className="flex justify-between items-end mb-3">
           <span className="text-[9px] text-primary font-black uppercase tracking-[0.3em]">Destiny Progress</span>
-          <span className="text-[9px] text-white/30 uppercase tracking-[0.2em] font-bold">{10 - (pullCount % 10 === 0 && pullCount > 0 ? 10 : pullCount % 10)} petals until Gold Rose</span>
+          <span className="text-[9px] text-white/30 uppercase tracking-[0.2em] font-bold">
+            {10 - (pullCount % 10 === 0 && pullCount > 0 ? 10 : pullCount % 10)} petals until Gold Rose
+          </span>
         </div>
         <div className="flex gap-2">
           {Array.from({ length: 10 }).map((_, i) => (
@@ -171,7 +185,6 @@ export const GachaMachine = () => {
                   <Flower2 className={`w-24 h-24 ${summonRarity === 5 ? 'text-amber-400' : 'text-primary'}`} />
                 </motion.div>
                 
-                {/* Petals popping out */}
                 {Array.from({ length: 8 }).map((_, i) => (
                   <motion.div
                     key={i}
