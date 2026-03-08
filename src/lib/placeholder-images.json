@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "char-1",
+      "description": "A mystical star weaver character with flowing hair",
+      "imageUrl": "https://picsum.photos/seed/starweaver/600/800",
+      "imageHint": "mystical anime"
+    },
+    {
+      "id": "char-2",
+      "description": "An elegant moon priestess in silver robes",
+      "imageUrl": "https://picsum.photos/seed/moonpriestess/600/800",
+      "imageHint": "silver moon"
+    },
+    {
+      "id": "char-3",
+      "description": "A cheerful wandering bard with a lute",
+      "imageUrl": "https://picsum.photos/seed/bard/600/800",
+      "imageHint": "cheerful bard"
+    },
+    {
+      "id": "char-4",
+      "description": "A mysterious twilight swordsman",
+      "imageUrl": "https://picsum.photos/seed/twilight/600/800",
+      "imageHint": "dark fantasy"
+    },
+    {
+      "id": "char-5",
+      "description": "An aspiring young artist with a giant brush",
+      "imageUrl": "https://picsum.photos/seed/artist/600/800",
+      "imageHint": "anime artist"
+    }
+  ]
 }
