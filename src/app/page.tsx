@@ -1,8 +1,13 @@
+
 import { GachaMachine } from '@/components/GachaMachine';
 import { Sparkles } from '@/components/Sparkles';
 import { Heart } from 'lucide-react';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import placeholderData from '@/lib/placeholder-images.json';
 
 export default function Home() {
+  const profilePic = placeholderData.placeholderImages.find(img => img.id === 'aynana-profile');
+
   return (
     <main className="min-h-screen relative flex flex-col items-center justify-between portrait:pb-safe">
       <Sparkles />
@@ -13,11 +18,19 @@ export default function Home() {
 
       {/* Header */}
       <header className="w-full p-6 flex justify-between items-center relative z-20 max-w-lg mx-auto">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-lg shadow-primary/20">
-            <Heart className="text-white fill-white w-5 h-5" />
+        <div className="flex items-center gap-3">
+          <Avatar className="w-10 h-10 border-2 border-primary/50 shadow-lg shadow-primary/20">
+            <AvatarImage 
+              src={profilePic?.imageUrl} 
+              alt="Aynana Profile" 
+              data-ai-hint={profilePic?.imageHint}
+            />
+            <AvatarFallback className="bg-primary/20 text-white">LD</AvatarFallback>
+          </Avatar>
+          <div className="flex flex-col">
+            <span className="text-lg font-headline tracking-tight text-white font-bold leading-none">Little Devil</span>
+            <span className="text-[9px] text-white/40 tracking-[0.2em] uppercase mt-1">@AynanaOfficial</span>
           </div>
-          <span className="text-xl font-headline tracking-tight text-white font-bold">Little Devil</span>
         </div>
         <div className="px-3 py-1 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 text-[10px] font-headline tracking-widest text-white/60">
           DESTINY: 0/100

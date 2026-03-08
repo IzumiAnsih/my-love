@@ -1,6 +1,18 @@
 {
   "placeholderImages": [
     {
+      "id": "aynana-profile",
+      "description": "Profile picture of Aynana, the Little Devil",
+      "imageUrl": "https://picsum.photos/seed/littledevilprofile/200/200",
+      "imageHint": "anime devil girl profile"
+    },
+    {
+      "id": "legendary-queen",
+      "description": "The Eternal Queen of Alexander’s World",
+      "imageUrl": "https://picsum.photos/seed/little-devil-queen/600/800",
+      "imageHint": "majestic anime queen devil"
+    },
+    {
       "id": "char-1",
       "description": "A mystical star weaver character with flowing hair",
       "imageUrl": "https://picsum.photos/seed/starweaver/600/800",
