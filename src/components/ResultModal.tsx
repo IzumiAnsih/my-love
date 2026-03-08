@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Sparkles, Heart, Mic2, Share2, Volume2, Flower2 } from 'lucide-react';
+import { X, Sparkles, Heart, Mic2, Share2, Flower2 } from 'lucide-react';
 import { Character } from '@/app/lib/characters';
 import Image from 'next/image';
 import { Button } from './ui/button';
@@ -128,9 +128,6 @@ export const ResultModal = ({ isOpen, onClose, character }: ResultModalProps) =>
                   <p className="text-sm font-body italic text-white/95 leading-relaxed text-center font-semibold">
                     "{character.voiceLine}"
                   </p>
-                  <div className="absolute bottom-0 right-0 p-4 opacity-30">
-                    <Volume2 className={`w-6 h-6 ${isChiming ? 'text-primary animate-pulse' : 'text-white/40'}`} />
-                  </div>
                 </motion.div>
               </div>
             </div>
