@@ -1,6 +1,6 @@
 import { GachaMachine } from '@/components/GachaMachine';
 import { Sparkles } from '@/components/Sparkles';
-import { Star } from 'lucide-react';
+import { Heart } from 'lucide-react';
 
 export default function Home() {
   return (
@@ -8,19 +8,19 @@ export default function Home() {
       <Sparkles />
       
       {/* Dynamic Background Elements */}
-      <div className="fixed top-[-10%] right-[-10%] w-[80%] h-[60%] bg-primary/20 blur-[120px] rounded-full -z-10 animate-pulse" />
-      <div className="fixed bottom-[-10%] left-[-10%] w-[80%] h-[60%] bg-accent/10 blur-[120px] rounded-full -z-10" />
+      <div className="fixed top-[-10%] right-[-10%] w-[80%] h-[60%] bg-primary/10 blur-[120px] rounded-full -z-10 animate-pulse" />
+      <div className="fixed bottom-[-10%] left-[-10%] w-[80%] h-[60%] bg-black blur-[120px] rounded-full -z-10" />
 
-      {/* Header - Compact for Mobile */}
+      {/* Header */}
       <header className="w-full p-6 flex justify-between items-center relative z-20 max-w-lg mx-auto">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-lg shadow-primary/20">
-            <Star className="text-white fill-white w-5 h-5" />
+            <Heart className="text-white fill-white w-5 h-5" />
           </div>
-          <span className="text-xl font-headline tracking-tight text-white font-bold">Starfall</span>
+          <span className="text-xl font-headline tracking-tight text-white font-bold">Little Devil</span>
         </div>
-        <div className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/10 text-xs font-headline tracking-widest text-white/80">
-          COLLECTION: 0/120
+        <div className="px-3 py-1 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 text-[10px] font-headline tracking-widest text-white/60">
+          DESTINY: 0/100
         </div>
       </header>
 
@@ -29,8 +29,8 @@ export default function Home() {
         <GachaMachine />
       </div>
 
-      <footer className="w-full py-8 text-center text-white/30 font-body text-[10px] tracking-widest uppercase">
-        © 2024 Starfall Summoner Studio • Handcrafted for dreamers
+      <footer className="w-full py-8 text-center text-white/20 font-body text-[10px] tracking-widest uppercase">
+        Developed with love for the star of @LittleDevilAlexander
       </footer>
     </main>
   );

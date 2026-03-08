@@ -1,4 +1,3 @@
-
 export type Character = {
   id: string;
   name: string;
@@ -10,43 +9,27 @@ export type Character = {
 
 export const CHARACTERS: Character[] = [
   {
-    id: 'legendary-1',
-    name: 'The Eternal Queen',
+    id: 'legendary-wife',
+    name: 'The Eternal Queen of Alexander’s World',
     rarity: 5,
-    voiceLine: 'To my Wife and Wifu, you are the bravest girl I know. I can’t wait for you to be my kids mother one day.',
-    imageUrl: 'https://picsum.photos/seed/queen/600/800',
-    theme: 'Celestial'
+    voiceLine: 'To my Wife and Wifu, the most talented voice artist and creator. You are the bravest girl I know, Aynana. I can’t wait for you to be my kids mother one day. I love you forever.',
+    imageUrl: 'https://picsum.photos/seed/little-devil-queen/600/800',
+    theme: 'Eternity'
   },
   {
-    id: 'legendary-2',
-    name: 'Aynana’s Light',
-    rarity: 5,
-    voiceLine: 'My Aynana, my soulmate. You are my greatest pull in life.',
-    imageUrl: 'https://picsum.photos/seed/soulmate/600/800',
-    theme: 'Eternal'
-  },
-  {
-    id: 'rare-1',
-    name: 'Hori’s Muse',
+    id: 'rare-inspiration',
+    name: 'Hori’s Greatest Inspiration',
     rarity: 4,
-    voiceLine: 'To Hori, the most talented voice artist in the world.',
-    imageUrl: 'https://picsum.photos/seed/voiceartist/600/800',
-    theme: 'Artistic'
+    voiceLine: 'To Hori, the voice that makes my world bright. Your talent at LittleDevilAlexander is unmatched. I’m so proud to be your baby boy.',
+    imageUrl: 'https://picsum.photos/seed/alexander-blue/600/800',
+    theme: 'Inspiration'
   },
   {
-    id: 'rare-2',
-    name: 'Baby Boy’s Protector',
-    rarity: 4,
-    voiceLine: 'Even a brave girl needs a hug from her baby boy.',
-    imageUrl: 'https://picsum.photos/seed/protector/600/800',
-    theme: 'Shield'
-  },
-  {
-    id: 'common-1',
-    name: 'Sweet Baby',
+    id: 'common-hug',
+    name: 'Baby’s Daily Hug',
     rarity: 3,
-    voiceLine: 'A daily reminder that I love you, baby.',
-    imageUrl: 'https://picsum.photos/seed/heart/600/800',
-    theme: 'Heart'
+    voiceLine: 'A small gift for my favorite girl. This card is valid for one long hug from your baby boy.',
+    imageUrl: 'https://picsum.photos/seed/daily-hug/600/800',
+    theme: 'Daily'
   }
 ];
