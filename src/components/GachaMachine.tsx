@@ -1,116 +1,194 @@
-
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles as SparklesIcon, Star, Wand2 } from 'lucide-react';
+import { Sparkles as SparklesIcon, Star, History, Info } from 'lucide-react';
 import { CHARACTERS, Character } from '@/app/lib/characters';
 import { Button } from '@/components/ui/button';
 import { ResultModal } from './ResultModal';
-import { VoiceLineTool } from './VoiceLineTool';
+import Image from 'next/image';
 
 export const GachaMachine = () => {
   const [isSummoning, setIsSummoning] = useState(false);
   const [result, setResult] = useState<Character | null>(null);
   const [showResult, setShowResult] = useState(false);
+  const [pullCount, setPullCount] = useState(0);
+  const [summonRarity, setSummonRarity] = useState<3 | 4 | 5>(3);
 
-  const summon = () => {
-    setIsSummoning(true);
+  const summon = useCallback(() => {
+    if (isSummoning) return;
     
+    setIsSummoning(true);
+    const nextPullCount = pullCount + 1;
+    setPullCount(nextPullCount);
+
     // Simulate animation delay
     setTimeout(() => {
-      const roll = Math.random() * 100;
       let selectedRarity: 3 | 4 | 5 = 3;
+      const roll = Math.random() * 100;
 
-      if (roll < 5) selectedRarity = 5;
-      else if (roll < 20) selectedRarity = 4;
+      // Pity System: 10th pull always 5-star
+      if (nextPullCount % 10 === 0) {
+        selectedRarity = 5;
+      } else if (roll < 5) {
+        selectedRarity = 5;
+      } else if (roll < 20) {
+        selectedRarity = 4;
+      }
 
+      setSummonRarity(selectedRarity);
       const pool = CHARACTERS.filter(c => c.rarity === selectedRarity);
       const chosen = pool[Math.floor(Math.random() * pool.length)];
       
       setResult(chosen);
       setIsSummoning(false);
       setShowResult(true);
-    }, 2000);
-  };
+    }, 2500);
+  }, [pullCount, isSummoning]);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] relative z-10 space-y-12">
+    <div className="flex flex-col items-center h-full justify-between py-4">
+      {/* Banner Area */}
       <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center space-y-4 max-w-2xl px-4"
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="w-full aspect-[4/5] relative rounded-3xl overflow-hidden shadow-2xl border border-white/10 group"
       >
-        <h1 className="text-5xl md:text-7xl font-headline text-accent drop-shadow-sm">
-          Starfall Summoner
-        </h1>
-        <p className="text-xl text-muted-foreground font-body italic">
-          Draw from the cosmic well of creativity...
-        </p>
+        <Image 
+          src="https://picsum.photos/seed/gacha-banner/800/1000" 
+          alt="Limited Banner" 
+          fill 
+          className="object-cover transition-transform duration-1000 group-hover:scale-110"
+          data-ai-hint="fantasy anime"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60" />
+        <div className="absolute bottom-6 left-6 right-6">
+          <span className="inline-block px-3 py-1 bg-primary text-white text-[10px] font-bold rounded-full mb-2 tracking-widest uppercase">
+            Limited Time
+          </span>
+          <h2 className="text-3xl font-headline text-white drop-shadow-lg">Whispers of the Void</h2>
+          <p className="text-white/70 text-sm font-body italic mt-1">Rates Up: Astraea, the Star-Weaver</p>
+        </div>
       </motion.div>
 
-      <div className="relative group">
-        <AnimatePresence>
-          {isSummoning && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute inset-0 z-50 flex items-center justify-center rounded-full overflow-hidden"
-            >
-              <motion.div 
-                className="w-full h-full gacha-shutter flex items-center justify-center"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                exit={{ scaleX: 0 }}
-                transition={{ duration: 0.5 }}
-              >
-                <div className="flex space-x-2">
-                  <motion.div 
-                    animate={{ rotate: 360 }}
-                    transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
-                  >
-                    <SparklesIcon className="w-16 h-16 text-white" />
-                  </motion.div>
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+      {/* Stats / Info */}
+      <div className="w-full flex justify-between px-2 mt-6">
+        <div className="flex flex-col">
+          <span className="text-[10px] text-white/40 uppercase tracking-widest mb-1">Pity Progress</span>
+          <div className="flex gap-1">
+            {Array.from({ length: 10 }).map((_, i) => (
+              <div 
+                key={i} 
+                className={`h-1.5 w-6 rounded-full transition-all ${
+                  i < (pullCount % 10 === 0 && pullCount > 0 ? 10 : pullCount % 10) 
+                  ? 'bg-primary shadow-[0_0_8px_rgba(168,85,247,0.5)]' 
+                  : 'bg-white/10'
+                }`} 
+              />
+            ))}
+          </div>
+        </div>
+        <div className="flex items-center gap-4">
+          <button className="p-2 rounded-full bg-white/5 text-white/60 hover:text-white transition-colors">
+            <History size={18} />
+          </button>
+          <button className="p-2 rounded-full bg-white/5 text-white/60 hover:text-white transition-colors">
+            <Info size={18} />
+          </button>
+        </div>
+      </div>
 
+      {/* Action Button - Large and thumb-reachable */}
+      <div className="w-full mt-auto pt-8 pb-4">
         <motion.div
-          animate={isSummoning ? { scale: 1.1, rotate: [0, -2, 2, 0] } : {}}
-          transition={{ repeat: isSummoning ? Infinity : 0, duration: 0.2 }}
+          whileTap={{ scale: 0.95 }}
+          className="relative"
         >
           <Button
             size="lg"
             disabled={isSummoning}
             onClick={summon}
-            className="h-24 w-64 rounded-full text-2xl font-headline bg-primary hover:bg-primary/90 text-white shadow-xl shadow-primary/20 transition-all border-4 border-white/50 animate-glow-pulse group overflow-hidden"
+            className={`w-full h-20 rounded-2xl text-xl font-headline transition-all duration-300 relative overflow-hidden group ${
+              isSummoning ? 'bg-secondary' : 'bg-primary hover:bg-primary/90 shadow-[0_20px_40px_-10px_hsl(var(--primary)/0.4)]'
+            }`}
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-            <span className="flex items-center gap-3">
-              <Star className="fill-white" />
-              SUMMON
-              <Star className="fill-white" />
-            </span>
+            <AnimatePresence>
+              {isSummoning ? (
+                <motion.div 
+                  key="loading"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="flex items-center gap-3 animate-pulse"
+                >
+                  <SparklesIcon className="w-6 h-6 text-white" />
+                  SUMMONING...
+                </motion.div>
+              ) : (
+                <motion.div 
+                  key="idle"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="flex items-center gap-4"
+                >
+                  <Star className="fill-white" />
+                  SUMMON (1)
+                  <Star className="fill-white" />
+                </motion.div>
+              )}
+            </AnimatePresence>
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
           </Button>
         </motion.div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl px-4 mt-8">
-        <div className="bg-white/50 backdrop-blur-md rounded-2xl p-6 border border-primary/20 shadow-lg flex flex-col items-center text-center">
-          <Wand2 className="w-10 h-10 text-primary mb-4" />
-          <h3 className="text-xl font-headline text-accent mb-2">Summoning Rates</h3>
-          <ul className="text-sm space-y-1 text-muted-foreground font-body">
-            <li className="flex justify-between w-full gap-8"><span>5★ Legendary</span> <span className="font-bold text-primary">5.0%</span></li>
-            <li className="flex justify-between w-full gap-8"><span>4★ Rare</span> <span className="font-bold text-primary">15.0%</span></li>
-            <li className="flex justify-between w-full gap-8"><span>3★ Common</span> <span className="font-bold text-primary">80.0%</span></li>
-          </ul>
-        </div>
-        
-        <VoiceLineTool />
-      </div>
+      {/* Full Screen Portal Animation Overlay */}
+      <AnimatePresence>
+        {isSummoning && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black"
+          >
+            {/* Swirling Portal Effect */}
+            <motion.div 
+              className={`absolute inset-0 transition-colors duration-1000 ${
+                summonRarity === 5 ? 'portal-gradient-legendary' : 'portal-gradient-rare'
+              }`}
+              initial={{ scale: 0 }}
+              animate={{ scale: [0, 1.5, 1.2], rotate: 360 }}
+              transition={{ duration: 2, ease: "easeOut" }}
+            />
+            
+            <motion.div 
+              className="relative z-10 flex flex-col items-center gap-8"
+              initial={{ scale: 0.5, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ delay: 0.5 }}
+            >
+              <div className="relative">
+                <motion.div
+                  animate={{ rotate: [0, 360], scale: [1, 1.1, 1] }}
+                  transition={{ repeat: Infinity, duration: 3 }}
+                  className="w-32 h-32 rounded-full border-4 border-dashed border-white/20 flex items-center justify-center"
+                >
+                  <SparklesIcon className={`w-12 h-12 ${summonRarity === 5 ? 'text-yellow-400' : 'text-primary'}`} />
+                </motion.div>
+                <div className="absolute inset-0 blur-2xl opacity-50 bg-white rounded-full animate-pulse" />
+              </div>
+              <motion.p 
+                animate={{ opacity: [0.5, 1, 0.5] }}
+                transition={{ repeat: Infinity, duration: 1.5 }}
+                className="text-white font-headline tracking-[0.3em] text-lg uppercase"
+              >
+                Connecting with the Stars
+              </motion.p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {result && (
         <ResultModal 

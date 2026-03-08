@@ -1,70 +1,36 @@
-
 import { GachaMachine } from '@/components/GachaMachine';
 import { Sparkles } from '@/components/Sparkles';
-import { Palette, Mic2, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 
 export default function Home() {
   return (
-    <main className="min-h-screen relative overflow-x-hidden pb-20 selection:bg-primary/20">
+    <main className="min-h-screen relative flex flex-col items-center justify-between portrait:pb-safe">
       <Sparkles />
       
-      {/* Background blobs for soft aesthetic */}
-      <div className="fixed top-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary/10 blur-[120px] rounded-full -z-10 animate-pulse" />
-      <div className="fixed bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-accent/5 blur-[120px] rounded-full -z-10" />
+      {/* Dynamic Background Elements */}
+      <div className="fixed top-[-10%] right-[-10%] w-[80%] h-[60%] bg-primary/20 blur-[120px] rounded-full -z-10 animate-pulse" />
+      <div className="fixed bottom-[-10%] left-[-10%] w-[80%] h-[60%] bg-accent/10 blur-[120px] rounded-full -z-10" />
 
-      {/* Navigation Header */}
-      <header className="p-6 md:p-8 flex justify-between items-center max-w-7xl mx-auto relative z-20">
-        <div className="flex items-center gap-2 group cursor-default">
-          <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center rotate-3 group-hover:rotate-0 transition-transform">
-            <Star className="text-white fill-white w-6 h-6" />
+      {/* Header - Compact for Mobile */}
+      <header className="w-full p-6 flex justify-between items-center relative z-20 max-w-lg mx-auto">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-lg shadow-primary/20">
+            <Star className="text-white fill-white w-5 h-5" />
           </div>
-          <span className="text-2xl font-headline tracking-tight text-accent">Starfall</span>
+          <span className="text-xl font-headline tracking-tight text-white font-bold">Starfall</span>
         </div>
-        <nav className="hidden md:flex items-center gap-8 font-headline text-accent/60 text-sm tracking-widest">
-          <a href="#" className="hover:text-primary transition-colors">GALLERY</a>
-          <a href="#" className="hover:text-primary transition-colors">COLLECTION</a>
-          <a href="#" className="hover:text-primary transition-colors">ABOUT</a>
-        </nav>
+        <div className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/10 text-xs font-headline tracking-widest text-white/80">
+          COLLECTION: 0/120
+        </div>
       </header>
 
-      {/* Hero Section */}
-      <div className="max-w-7xl mx-auto pt-10 md:pt-20">
+      {/* Main Gacha Simulator Core */}
+      <div className="flex-1 w-full max-w-lg mx-auto flex flex-col justify-center px-4">
         <GachaMachine />
       </div>
 
-      {/* Footer Features */}
-      <section className="max-w-7xl mx-auto px-6 mt-32 grid grid-cols-1 md:grid-cols-3 gap-12 relative z-10">
-        <div className="space-y-4 text-center">
-          <div className="w-16 h-16 bg-white shadow-lg rounded-2xl flex items-center justify-center mx-auto mb-6 border border-primary/10">
-            <Palette className="w-8 h-8 text-primary" />
-          </div>
-          <h4 className="text-2xl font-headline text-accent">Artist's Vision</h4>
-          <p className="font-body text-muted-foreground leading-relaxed">
-            Every character is a masterpiece waiting to be revealed, designed with a soft aesthetic and ethereal charm.
-          </p>
-        </div>
-        <div className="space-y-4 text-center">
-          <div className="w-16 h-16 bg-white shadow-lg rounded-2xl flex items-center justify-center mx-auto mb-6 border border-primary/10">
-            <Mic2 className="w-8 h-8 text-primary" />
-          </div>
-          <h4 className="text-2xl font-headline text-accent">Voice Talent</h4>
-          <p className="font-body text-muted-foreground leading-relaxed">
-            Bring your characters to life with AI-powered voice line suggestions that capture the heart of every star.
-          </p>
-        </div>
-        <div className="space-y-4 text-center">
-          <div className="w-16 h-16 bg-white shadow-lg rounded-2xl flex items-center justify-center mx-auto mb-6 border border-primary/10">
-            <Star className="w-8 h-8 text-primary" />
-          </div>
-          <h4 className="text-2xl font-headline text-accent">Ethereal Luck</h4>
-          <p className="font-body text-muted-foreground leading-relaxed">
-            Experience the thrill of the pull with mesmerizing animations and legendary reveal effects.
-          </p>
-        </div>
-      </section>
-
-      <footer className="mt-32 border-t border-primary/10 py-12 text-center text-muted-foreground font-body">
-        <p className="text-sm">© 2024 Starfall Summoner Studio. Handcrafted for dreamers.</p>
+      <footer className="w-full py-8 text-center text-white/30 font-body text-[10px] tracking-widest uppercase">
+        © 2024 Starfall Summoner Studio • Handcrafted for dreamers
       </footer>
     </main>
   );
