@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useEffect, useState } from 'react';
@@ -137,17 +138,11 @@ export const ResultModal = ({ isOpen, onClose, character }: ResultModalProps) =>
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.5 }}
-              className="mt-10 flex gap-5 w-full px-6"
+              className="mt-10 w-full px-6"
             >
               <Button 
-                variant="outline"
-                className="flex-1 rounded-[2rem] border-primary/20 bg-primary/5 text-primary hover:bg-primary/10 h-18 font-black tracking-widest text-xs"
-              >
-                <Share2 size={18} className="mr-2" /> SHARE ROSE
-              </Button>
-              <Button 
                 onClick={onClose}
-                className="flex-[2] rounded-[2rem] bg-primary text-white hover:bg-primary/90 font-black h-18 tracking-[0.3em] text-lg shadow-2xl shadow-primary/30"
+                className="w-full rounded-[2rem] bg-primary text-white hover:bg-primary/90 font-black h-18 tracking-[0.3em] text-lg shadow-2xl shadow-primary/30"
               >
                 COLLECT
               </Button>
