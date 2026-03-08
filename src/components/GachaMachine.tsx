@@ -67,7 +67,7 @@ export const GachaMachine = () => {
             </span>
             <span className="text-white/60 text-[9px] font-bold tracking-widest uppercase">LIMITED EDITION</span>
           </div>
-          <h2 className="text-4xl font-headline text-white drop-shadow-2xl font-black">Ayana Brave</h2>
+          <h2 className="text-4xl font-headline text-white drop-shadow-2xl font-black">Ayana</h2>
           <p className="text-primary/60 text-[10px] font-body italic mt-2 font-medium">Picking the eternal flower...</p>
         </div>
       </motion.div>
